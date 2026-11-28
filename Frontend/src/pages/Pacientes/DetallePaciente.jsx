@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from "react";
 import "./DetallePaciente.css";
 import { useNavigate, useLocation } from "react-router-dom";
+import { API_URL } from "../../api";
+
 
 function DetallePaciente() {
   const navigate = useNavigate();
@@ -25,7 +27,7 @@ function DetallePaciente() {
   const cargarDetallePaciente = async () => {
     if (!pacienteId) return;
     try {
-      const response = await fetch("http://127.0.0.1:8000/pacientes");
+      const response = await fetch(`${API_URL}/citas`);
       const data = await response.json();
       const pacienteActualizado = data.find((p) => p.id === pacienteId);
       if (pacienteActualizado) {
@@ -52,8 +54,9 @@ function DetallePaciente() {
   const handleSave = async (e) => {
     e.preventDefault();
     try {
+
       const response = await fetch(
-        `http://127.0.0.1:8000/pacientes/${datosPaciente.id}`,
+        `${API_URL}/pacientes/${datosPaciente.id}`,
         {
           method: "PUT",
           headers: {
@@ -93,7 +96,7 @@ function DetallePaciente() {
     if (confirmar) {
       try {
         const response = await fetch(
-          `http://127.0.0.1:8000/pacientes/${datosPaciente.id}`,
+          `${API_URL}/pacientes/${datosPaciente.id}`,
           {
             method: "DELETE",
           },

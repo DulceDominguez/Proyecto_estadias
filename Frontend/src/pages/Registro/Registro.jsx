@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import "./Registro.css";
 import AlertExito from './AlertaExito';
+import { API_URL } from "../../api";
 
 export default function ModalAgregarUsuario({ isOpen, onClose }) {
     const [nombre, setNombre] = useState("");
@@ -20,7 +21,7 @@ export default function ModalAgregarUsuario({ isOpen, onClose }) {
         };
 
         try {
-            const response = await fetch("http://127.0.0.1:8000/usuarios", {
+            const response = await fetch(`${API_URL}/usuarios`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

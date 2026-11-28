@@ -2,6 +2,10 @@ import React, { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import "./Citas.css";
 import AlertExito from "../Registro/AlertaExito";
+import { API_URL } from "../../api";
+
+
+
 
 function EditarCita() {
   const location = useLocation();
@@ -77,13 +81,13 @@ function EditarCita() {
 
   useEffect(() => {
     // Cargar Odontólogos de la BD
-    fetch("http://127.0.0.1:8000/odontologos")
+    fetch(`${API_URL}/odontologos`)
       .then((res) => res.json())
       .then((data) => setOdontologosBD(data))
       .catch((err) => console.error("Error cargando odontólogos:", err));
 
     // Cargar Tratamientos de la BD
-    fetch("http://127.0.0.1:8000/tratamientos")
+    fetch(`${API_URL}/tratamientos`)
       .then((res) => res.json())
       .then((data) => setTratamientosBD(data))
       .catch((err) => console.error("Error cargando tratamientos:", err));
@@ -129,7 +133,7 @@ function EditarCita() {
       }
 
       // Si es un día hábil, consultamos las citas de la BD
-      fetch("http://127.0.0.1:8000/citas")
+      fetch(`${API_URL}/citas`)
         .then((res) => res.json())
         .then((data) => {
           // Excluir la cita actual y filtrar por fecha (y odontólogo si está seleccionado)

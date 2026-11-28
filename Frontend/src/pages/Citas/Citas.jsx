@@ -2,6 +2,9 @@ import React, { useState, useEffect } from "react";
 import "./Citas.css";
 import { useNavigate, useLocation, useSearchParams } from "react-router-dom";
 
+import { API_URL } from "../../api";
+
+
 function Citas() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -17,7 +20,7 @@ function Citas() {
   // Función para traer las citas del backend y aplicar filtros según la URL
   const obtenerCitas = () => {
     setLoading(true);
-    fetch("http://127.0.0.1:8000/citas")
+    fetch(`${API_URL}/citas`)
       .then((res) => res.json())
       .then((data) => {
         if (Array.isArray(data)) {

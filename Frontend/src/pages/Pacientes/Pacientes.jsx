@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import "./Pacientes.css";
 import { useNavigate, useSearchParams } from "react-router-dom";
+import { API_URL } from "../../api";
 
 function Pacientes() {
   const navigate = useNavigate();
@@ -24,14 +25,14 @@ function Pacientes() {
   // Cargar pacientes desde FastAPI y aplicar filtro si viene de la tarjeta de inicio
   const obtenerPacientes = () => {
     setLoading(true);
-    fetch("http://127.0.0.1:8000/pacientes")
+    fetch(`${API_URL}/pacientes`)
       .then((res) => res.json())
       .then(async (data) => {
         if (Array.isArray(data)) {
           if (filtro === "hoy") {
             // Opcional: si deseas filtrar solo pacientes con cita hoy, consultamos también las citas
             try {
-              const resCitas = await fetch("http://127.0.0.1:8000/citas");
+              const resCitas = await fetch(`${API_URL}/citas`);
               const citasData = await resCitas.json();
               const hoyStr = new Date().toISOString().split("T")[0];
 
@@ -95,7 +96,7 @@ function Pacientes() {
     };
 
     try {
-      const response = await fetch("http://127.0.0.1:8000/pacientes", {
+      const response = await fetch(`${API_URL}/pacientes`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

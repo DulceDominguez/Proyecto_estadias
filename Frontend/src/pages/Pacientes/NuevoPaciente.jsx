@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import "./Pacientes.css";
+import { API_URL } from "../../api";
 
 function NuevoPaciente({ onCancelar, onGuardar }) {
   const [nombre, setNombre] = useState("");

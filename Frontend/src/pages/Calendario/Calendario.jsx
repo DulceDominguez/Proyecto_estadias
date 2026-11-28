@@ -22,7 +22,7 @@ import 'react-big-calendar/lib/css/react-big-calendar.css';
 import './Calendario.css';
 import DetalleCita from '../Calendario/Detalles_citas.jsx';
 
-import DetalleCita2 from '../Calendario/Detalles_citas_week.jsx';
+import { API_URL } from "../../api";
 
 
 const locales = {
@@ -152,7 +152,7 @@ const Calendario = () => {
             try {
 
                 const token = localStorage.getItem("token");
-                const respuesta = await fetch("http://localhost:8000/calendario", {
+                const respuesta = await fetch(`${API_URL}/calendario`, {
                     method: "GET",
                     headers: {
                         "Content-Type": "application/json",

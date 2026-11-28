@@ -7,6 +7,7 @@ import Pacientes from "../../assets/inicio_paciente.png";
 import Citas_Pendientes from "../../assets/inicio_pendientes.png";
 import { User } from "lucide-react";
 import { useNavigate } from 'react-router-dom';
+import { API_URL } from "../../api";
 
 
 
@@ -33,7 +34,8 @@ export default function Inicio() {
           "Authorization": `Bearer ${token}`
         };
 
-        const resCitas = await fetch("http://localhost:8000/citas", { headers });
+
+        const resCitas = await fetch(`${API_URL}/citas`, { headers });
         if (resCitas.ok) {
           const dataCitas = await resCitas.json();
 

@@ -2,6 +2,8 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Citas.css";
 import AlertExito from '../Registro/AlertaExito';
+import { API_URL } from "../../api";
+
 
 function NuevaCita() {
   const navigate = useNavigate();
@@ -49,17 +51,17 @@ function NuevaCita() {
 
   // 1. Cargar datos iniciales fijos (Pacientes, Odontólogos, Tratamientos)
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/pacientes")
+    fetch(`${API_URL}/pacientes`)
       .then((res) => res.json())
       .then((data) => setPacientesBD(data))
       .catch((err) => console.error("Error cargando pacientes:", err));
 
-    fetch("http://127.0.0.1:8000/odontologos")
+    fetch(`${API_URL}/odontologos`)
       .then((res) => res.json())
       .then((data) => setOdontologosBD(data))
       .catch((err) => console.error("Error cargando odontólogos:", err));
 
-    fetch("http://127.0.0.1:8000/tratamientos")
+    fetch(`${API_URL}/tratamientos`)
       .then((res) => res.json())
       .then((data) => setTratamientosBD(data))
       .catch((err) => console.error("Error cargando tratamientos:", err));

@@ -3,7 +3,10 @@ import Logo from '../../assets/logo.png';
 import IconoMuela from '../../assets/icono_muela.png'
 import { Mail, LockIcon } from 'lucide-react';
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom'; // Para redireccionar
+import { useNavigate } from 'react-router-dom';
+import { API_URL } from "../../api";
+
+// Para redireccionar
 
 export default function Login() {
     const [correo, setCorreo] = useState('');
@@ -15,7 +18,7 @@ export default function Login() {
         e.preventDefault()
 
         try {
-            const respuesta = await fetch("http://localhost:8000/login", {
+            const respuesta = await fetch(`${API_URL}/login`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ correo, contrasena_hash })
