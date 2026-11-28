@@ -31,19 +31,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-origins = [
-    "http://localhost:5173",  # El puerto habitual de Vite/React
-    "http://127.0.0.1:5173",
-]
-
-# Configuración de CORS para React
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=origins,
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
 
 # --- ESQUEMAS PYDANTIC ---
 
